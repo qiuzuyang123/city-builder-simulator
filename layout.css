@@ -1,0 +1,81 @@
+main{--gap:12px;--dock-space:164px;--tool-edge:62px}
+.clock{right:var(--gap);top:var(--gap)}
+.views{right:var(--gap);top:64px;bottom:var(--dock-space);align-content:start;overflow:auto;scrollbar-width:thin;padding:4px;width:48px;z-index:8}
+.views>button{flex-shrink:0}
+.dock{bottom:var(--gap);max-width:calc(100% - 2 * var(--gap));z-index:7}
+#categories,#menu{max-width:100%;overflow-x:auto}
+.tip{max-height:3.5em;overflow:auto;margin-bottom:4px}
+.card,#missions,#recovery,#events,#districtForm{top:var(--gap);max-height:calc(100% - var(--dock-space) - var(--gap));overflow:auto;overscroll-behavior:contain}
+.card{left:var(--gap)}
+#missions,#recovery,#districtForm{right:var(--tool-edge);z-index:6;width:min(330px,calc(100% - var(--tool-edge) - var(--gap)))}
+#districtForm{position:absolute;border:1px solid #62777c;border-radius:8px;padding:12px}
+#events{left:230px;right:var(--tool-edge);bottom:auto;width:min(320px,calc(100% - 300px));max-height:min(32%,calc(100% - var(--dock-space) - var(--gap)))}
+main:has(:is(#missions,#recovery,#districtForm):not([hidden])) #events{visibility:hidden}
+@media(max-width:820px){
+ main{--gap:6px}
+ main:has(:is(#missions,#recovery,#districtForm):not([hidden])) .card{visibility:hidden}
+ #events{left:auto;right:var(--tool-edge);width:min(285px,calc(100% - var(--tool-edge) - 170px))}
+}
+@media(max-width:530px){
+ #events{top:auto;bottom:var(--dock-space);width:calc(100% - var(--tool-edge) - var(--gap));max-height:20%}
+ main:has(#events:not([hidden]) #noticeList:not(:empty)) .card{max-height:calc(80% - var(--dock-space) - 12px)}
+}
+@media(max-height:530px){
+ .dock nav canvas{height:24px;width:34px}
+ .views{top:50px;gap:3px}
+ .views>button{height:32px}
+ .clock{padding:2px 8px}
+}
+#districtForm{display:grid;gap:7px;background:#243d44}
+#districtForm h2,#districtForm hr,#districtForm select{margin:0}
+#districtForm button,#expandMissions{background:#304c52;border:1px solid #789093;border-radius:6px;color:#ecf1e6;padding:6px 9px}
+#districtForm button:disabled{color:#b6c5c5;cursor:default}
+#expandMissions{margin-top:6px}
+#infoRange{white-space:pre-line}
+#warehouseInfo{display:grid;gap:4px;margin-top:7px}
+#warehouseLoad{color:#e7d29e}
+#warehouseInfo button:disabled{opacity:.6;cursor:default}
+#warehouseLots{display:grid;gap:3px;max-height:108px;overflow:auto;overscroll-behavior:contain}
+#warehouseLots button{text-align:left;font-size:12px}
+#warehouseLots [aria-pressed=true]{background:#526954;outline:1px solid #b4cb9c;outline-offset:-1px}
+#warehouseGoods{width:100%;padding:4px;background:#263f3b;color:#ecf1e6;border:1px solid #66827c;border-radius:4px}
+#inspector:has(#warehouseInfo:not([hidden])){max-height:min(360px,65dvh);overflow:auto}
+#warehouseSellAll{background:#536b46;color:#f2f7d9}
+#city3d,#city3dLabels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#city3dLabels{z-index:1;overflow:hidden}
+#city3dLabels span{position:absolute;top:0;left:0;white-space:nowrap;padding:2px 7px;border:1px solid #8cb3a4;border-radius:5px;background:#172d35df;font-size:12px;font-weight:600;color:#eff5da}
+main>.clock,main>.card{z-index:2}
+#menu .buildingFootprint{font-size:11px;color:#dcddb2}
+
+#startScreen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(ellipse at 50% 38%,#172d3c55,#0e1926c9 77%)}
+.startPanel{width:min(100%,485px);padding:clamp(26px,6vw,56px) 22px;text-align:center;border:1px solid #779587;background:#162a32f2;border-radius:18px;box-shadow:0 22px 80px #0a141ad4}
+.startLogo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#bcdf9f;color:#223c33;font-size:31px}
+.startPanel h1{margin:18px 0 10px;font-size:clamp(28px,6vw,43px);letter-spacing:.045em;color:#f3f2dd}
+.startPanel p{margin:0 0 27px;color:#b7cac2;font-size:15px}
+#startGame{min-width:160px;min-height:48px;padding:10px 24px;border:1px solid #d1e8b2;border-radius:9px;background:#bedb9c;color:#1f382d;font-weight:700}
+#startGame:focus-visible{outline:2px solid #ffedac;outline-offset:5px}
+.starting :is(header .stats,.card,.clock,.views,.dock){visibility:hidden}
+header>b{letter-spacing:.065em;white-space:nowrap}
+@media(max-width:395px){header>b{font-size:15px}header .logo{padding:5px 7px;font-size:20px}.stats{gap:7px}}
+
+.cityPanelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cityPanelTop .kicker {font: 600 12px system-ui, sans-serif}
+#resetCity, #undoCityReset {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#resetCity {background: #583e36; border-color: #be8a70; color: #fff3e8}
+#undoCityReset {margin-top: 6px; background: #314d40; border-color: #83aa93; color: #edfaee}
+#undoCityReset[hidden] {display: none}
+:is(#resetCity, #undoCityReset):focus-visible {outline: 2px solid #ffedac; outline-offset: 2px}
