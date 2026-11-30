@@ -1,5 +1,11 @@
 const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),N=13,W=32,H=16;
-const names=['住宅','商店','办公楼','公园','道路','拆除',null,'咖啡馆','花店','面包房','书店','消防站','医院','法院',null,null,null,'木材厂','砖厂'],cost=[150,320,550,90,30,0,0,420,260,360,480,650,800,720,0,0,0,480,520],key='pinebay-starter-v5';
+const names=['住宅','商店','办公楼','公园','道路','拆除',null,'咖啡馆','花店','面包房','书店','消防站','医院','法院',null,null,null,'木材厂','砖厂'],cost=[150,320,550,90,30,0,0,420,260,360,480,650,800,720,0,0,0,480,520];
+const embeddedSave = $('offlineCitySave');
+let importedSave;
+try {
+  if (embeddedSave) importedSave = JSON.parse(embeddedSave.textContent);
+} catch {}
+const key = importedSave?.id ? 'pinebay-offline-'+importedSave.id : 'pinebay-starter-v5';
 setupFacilities();
 let gameStarted=false;
 let expansion=0,rotation=0,street=false; let cells={},money=3200,day=1,paused=false,selected=0,z=1,px=0,py=0,hover='',drag,scale,ox,oy,g=ctx;
@@ -18,7 +24,7 @@ function removePreviousCitySaves(){
   }
   for(const name of previous)localStorage.removeItem(name);
 }
-let s;
+let s=importedSave?.city;
 try{
   removePreviousCitySaves();
   const existing=localStorage.getItem(key);

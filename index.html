@@ -4,14 +4,86 @@ hr{border:0;border-top:1px solid #41525b;margin:12px 0}.views{position:absolute;
 #inspector{z-index:3;right:auto;top:0;left:0;width:max-content;max-width:min(245px,75vw);padding:9px 12px;background:#223c35f7;border:1px solid #d7b773;border-radius:6px;box-shadow:0 5px 18px #0b1b1988;transform:translate(0,calc(-100% - 13px));--pin-x:50%}
 #inspector::after{content:"";position:absolute;left:var(--pin-x);top:100%;height:13px;width:1px;background:#d7b773;pointer-events:none}
 #inspector h2{font-size:16px;margin:1px 22px 4px 0;color:#ffe3a4}#inspector p{margin:0 0 5px;font-size:13px;line-height:1.45}#inspector b{font-size:13px;color:#d2e7ba}#inspector #closeInfo{padding:0 4px;font-size:16px}#infoRepair{display:block;margin-top:6px}
-#infoRange{display:block;color:#ace2db;margin-top:4px}#infoRange:empty{display:none}#districtForm select{width:100%;margin-bottom:4px}#districtForm button{font-size:12px;padding:4px}#undoBuild:disabled{opacity:.45;cursor:default} #workModes{display:flex;gap:4px;flex-wrap:wrap}#workModes [aria-pressed=true]{background:#e4d5b0} #missions{position:absolute;z-index:6;right:calc(3% + 46px);top:24px;width:min(340px,78vw);max-height:75%;overflow:auto;background:#182c36;color:#e8eee9;border:1px solid #62777c;border-radius:10px;padding:13px}#missions h2{margin:0 0 8px}#missions article{padding:10px 0;border-top:1px solid #40555a}#missions h3,#missions p{margin:0 0 5px}#missions p{font-size:14px;line-height:1.45}#missions small{display:block;margin-bottom:7px}#missions button{background:#354d46;border:1px solid #60766a;border-radius:5px;padding:5px 8px;margin-right:4px}#missions button:disabled{opacity:.55;cursor:default}#closeMissions{float:right} </style><link rel="stylesheet" href="layout.css"><body class="starting"><header inert><span class="logo">▥</span><b>城市建造模拟器</b><small>松湾市</small><div class="stats"><div><label>城市资金</label><strong class="mint" id="cash"></strong></div><div><label>居民人口</label><strong id="pop"></strong></div><div><label>每日净收入</label><strong class="mint" id="inc"></strong></div></div></header><main inert><canvas id="map" tabindex="-1"></canvas><aside class="card" id="cityInfo"><div class="cityPanelTop"><div class="kicker">城市信息</div><button type="button" id="resetCity">重置进度</button></div><button type="button" id="undoCityReset" hidden>撤销重置</button><h2 id="goal"></h2><small>常住人口</small><div class="bar"><i id="progress"></i></div><small id="count"></small><br><small id="residentTax"></small><hr><small>木材 <b id="woodStock"></b></small><br><small>砖块 <b id="brickStock"></b></small><br><small>钢材 <b id="steelStock"></b></small><hr><button id="expand"></button><small id="landInfo"></small><button id="expandMissions" type="button">查看扩建任务</button><div class="utilities"><button id="powerLayer"></button><button id="waterLayer"></button></div><small>点击查看覆盖 · 从厂站铺线至建筑地块</small><details class="social"><summary>城市运行与农业</summary><p id="cityHealth"></p><p id="foodStock"></p><button id="sellGrain">卖粮食</button><button id="sellMilk">卖畜产品</button><small>每次最多出售 10 份</small><p id="dailyLog"></p></details><small id="incident" role="status"></small><button hidden id="repair"></button></aside><div class="clock">☀ 第 <b id="day"></b> 天　<button id="pause" aria-label="暂停或继续">Ⅱ</button></div><aside id="inspector" hidden><button id="closeInfo" title="关闭建筑信息" aria-label="关闭建筑信息">×</button><h2 id="infoName"></h2><p id="infoUse"></p><b id="infoMoney"></b><small id="infoRange"></small><div id="warehouseInfo" hidden><small id="warehouseLoad"></small><div id="warehouseLots" aria-label="物流仓库列表"></div><select id="warehouseGoods" aria-label="选择售卖货物"></select><button id="warehouseSell" type="button"></button><button id="warehouseSellAll" type="button"></button></div><button id="infoRepair" hidden>查看修复工单</button></aside><section id="events" hidden aria-label="事件通知"><div id="noticeList"></div></section><aside id="recovery" hidden><button id="closeRecovery">隐藏</button><small>市政应急</small><h2>建设公司</h2><p id="crew"></p><div id="workModes"><button id="repairMode">震后修复</button> <button id="lakeMode">填湖造地</button> <button id="hillMode">平整山地</button></div><p id="terrainHint" hidden>点击地图上的目标地块。</p><div id="repairLots"></div><p id="quote"></p><button id="dispatchRepair">派遣工程队</button><h3>修复队列</h3><p id="workQueue"></p></aside><aside id="missions" hidden><button id="closeMissions" aria-label="关闭任务">×</button><h2>城市任务</h2><div id="missionList"></div></aside><div class="views"><button id="missionToggle">城市任务</button><button id="eventsToggle">事件</button><button id="undoBuild" disabled>撤销上一步</button><button id="districtToggle" aria-pressed="false">规划地区</button><button id="buildToggle">隐藏建造栏</button><button id="cityToggle">隐藏城市信息</button><div id="districtForm" hidden><h2>地区规划</h2><button id="newDistrict" type="button">新建地区</button><input id="districtName" aria-label="地区名称" placeholder="地区名称" maxlength="16" disabled><small id="districtHint"></small><button id="cancelDistrict" type="button" disabled>取消本次划区</button><hr><select id="districtList" aria-label="已规划地区"></select><button id="removeDistrict" type="button">撤销所选地区</button></div><button id="openRecovery">修复工单</button><button id="muteDialogs">隐藏弹窗</button><button id="rotate" title="顺时针旋转 90°">↻ 转动地图</button><button id="enter">街头漫游</button></div><div class="dock" id="dock"><span class="tip" id="tip">选择建筑，点击草地建造 · 拖动地图可平移</span><div id="walk"><button data-key="a">左转</button><button data-key="w">前进</button><button data-key="s">后退</button><button data-key="d">右转</button></div><div id="categories" aria-label="建造分类"></div><nav id="menu"></nav></div></main><section id="startScreen" aria-labelledby="startTitle">
+#infoRange{display:block;color:#ace2db;margin-top:4px}#infoRange:empty{display:none}#districtForm select{width:100%;margin-bottom:4px}#districtForm button{font-size:12px;padding:4px}#undoBuild:disabled{opacity:.45;cursor:default} #workModes{display:flex;gap:4px;flex-wrap:wrap}#workModes [aria-pressed=true]{background:#e4d5b0} #missions{position:absolute;z-index:6;right:calc(3% + 46px);top:24px;width:min(340px,78vw);max-height:75%;overflow:auto;background:#182c36;color:#e8eee9;border:1px solid #62777c;border-radius:10px;padding:13px}#missions h2{margin:0 0 8px}#missions article{padding:10px 0;border-top:1px solid #40555a}#missions h3,#missions p{margin:0 0 5px}#missions p{font-size:14px;line-height:1.45}#missions small{display:block;margin-bottom:7px}#missions button{background:#354d46;border:1px solid #60766a;border-radius:5px;padding:5px 8px;margin-right:4px}#missions button:disabled{opacity:.55;cursor:default}#closeMissions{float:right} </style><link rel="stylesheet" href="layout.css"><style>.startActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.startActions .saveOffline{appearance:none;margin:0;min-height:48px;background:#314d40;color:#eef4e9}.saveOffline{display:inline-grid;place-items:center;min-height:44px;padding:8px 16px;margin:8px 4px 0;border:1px solid #779587;border-radius:9px;color:#eef4e9;text-decoration:none;font-weight:600}.saveOffline:focus-visible{outline:2px solid #ffedac;outline-offset:3px}.card .saveOffline{min-height:32px;padding:4px 8px;margin:0;font-size:12px;background:#314d40}.saveOffline:disabled{opacity:.6}</style><body class="starting"><header inert><span class="logo">▥</span><b>城市建造模拟器</b><small>松湾市</small><div class="stats"><div><label>城市资金</label><strong class="mint" id="cash"></strong></div><div><label>居民人口</label><strong id="pop"></strong></div><div><label>每日净收入</label><strong class="mint" id="inc"></strong></div></div></header><main inert><canvas id="map" tabindex="-1"></canvas><aside class="card" id="cityInfo"><div class="cityPanelTop"><div class="kicker">城市信息</div><button type="button" id="resetCity">重置进度</button></div><button type="button" id="undoCityReset" hidden>撤销重置</button><button id="saveOfflineCity" class="saveOffline" type="button">保存到桌面</button><div id="citySaveStatus" role="status"></div><h2 id="goal"></h2><small>常住人口</small><div class="bar"><i id="progress"></i></div><small id="count"></small><br><small id="residentTax"></small><hr><small>木材 <b id="woodStock"></b></small><br><small>砖块 <b id="brickStock"></b></small><br><small>钢材 <b id="steelStock"></b></small><hr><button id="expand"></button><small id="landInfo"></small><button id="expandMissions" type="button">查看扩建任务</button><div class="utilities"><button id="powerLayer"></button><button id="waterLayer"></button></div><small>点击查看覆盖 · 从厂站铺线至建筑地块</small><details class="social"><summary>城市运行与农业</summary><p id="cityHealth"></p><p id="foodStock"></p><button id="sellGrain">卖粮食</button><button id="sellMilk">卖畜产品</button><small>每次最多出售 10 份</small><p id="dailyLog"></p></details><small id="incident" role="status"></small><button hidden id="repair"></button></aside><div class="clock">☀ 第 <b id="day"></b> 天　<button id="pause" aria-label="暂停或继续">Ⅱ</button></div><aside id="inspector" hidden><button id="closeInfo" title="关闭建筑信息" aria-label="关闭建筑信息">×</button><h2 id="infoName"></h2><p id="infoUse"></p><b id="infoMoney"></b><small id="infoRange"></small><div id="warehouseInfo" hidden><small id="warehouseLoad"></small><div id="warehouseLots" aria-label="物流仓库列表"></div><select id="warehouseGoods" aria-label="选择售卖货物"></select><button id="warehouseSell" type="button"></button><button id="warehouseSellAll" type="button"></button></div><button id="infoRepair" hidden>查看修复工单</button></aside><section id="events" hidden aria-label="事件通知"><div id="noticeList"></div></section><aside id="recovery" hidden><button id="closeRecovery">隐藏</button><small>市政应急</small><h2>建设公司</h2><p id="crew"></p><div id="workModes"><button id="repairMode">震后修复</button> <button id="lakeMode">填湖造地</button> <button id="hillMode">平整山地</button></div><p id="terrainHint" hidden>点击地图上的目标地块。</p><div id="repairLots"></div><p id="quote"></p><button id="dispatchRepair">派遣工程队</button><h3>修复队列</h3><p id="workQueue"></p></aside><aside id="missions" hidden><button id="closeMissions" aria-label="关闭任务">×</button><h2>城市任务</h2><div id="missionList"></div></aside><div class="views"><button id="missionToggle">城市任务</button><button id="eventsToggle">事件</button><button id="undoBuild" disabled>撤销上一步</button><button id="districtToggle" aria-pressed="false">规划地区</button><button id="buildToggle">隐藏建造栏</button><button id="cityToggle">隐藏城市信息</button><div id="districtForm" hidden><h2>地区规划</h2><button id="newDistrict" type="button">新建地区</button><input id="districtName" aria-label="地区名称" placeholder="地区名称" maxlength="16" disabled><small id="districtHint"></small><button id="cancelDistrict" type="button" disabled>取消本次划区</button><hr><select id="districtList" aria-label="已规划地区"></select><button id="removeDistrict" type="button">撤销所选地区</button></div><button id="openRecovery">修复工单</button><button id="muteDialogs">隐藏弹窗</button><button id="rotate" title="顺时针旋转 90°">↻ 转动地图</button><button id="enter">街头漫游</button></div><div class="dock" id="dock"><span class="tip" id="tip">选择建筑，点击草地建造 · 拖动地图可平移</span><div id="walk"><button data-key="a">左转</button><button data-key="w">前进</button><button data-key="s">后退</button><button data-key="d">右转</button></div><div id="categories" aria-label="建造分类"></div><nav id="menu"></nav></div></main><section id="startScreen" aria-labelledby="startTitle">
   <div class="startPanel">
     <span class="startLogo" aria-hidden="true">▥</span>
     <h1 id="startTitle">城市建造模拟器</h1>
     <p>100 格起步 · 初始资金 5,000</p>
-    <button id="startGame" type="button" autofocus>开始游戏</button>
+    <div class="startActions"><button id="startGame" type="button" autofocus>开始游戏</button>
+    <button id="saveOffline" class="saveOffline" type="button">保存到桌面</button><div id="startSaveStatus" role="status"></div></div>
   </div>
-</section><script src="shops.js"></script><script src="civic.js"></script><script src="effects.js"></script><script src="night.js"></script><script src="utilities.js"></script><script src="industry.js"></script><script src="social-rules.js"></script><script src="society.js"></script><script src="starter-city.js"></script><script src="models.js"></script><script src="dialogs.js"></script><script src="recovery.js"></script><script src="districts.js"></script><script src="ranges.js"></script><script src="editing.js"></script><script src="missions.js"></script><script src="game.js"></script><script src="residents.js"></script><script src="responders.js"></script><script src="three.min.js"></script><script src="city3d.js"></script><script src="city.js"></script><script src="controls.js"></script><script src="layout.js"></script></html>
+</section><script src="shops.js"></script><script src="civic.js"></script><script src="effects.js"></script><script src="night.js"></script><script src="utilities.js"></script><script src="industry.js"></script><script src="social-rules.js"></script><script src="society.js"></script><script src="starter-city.js"></script><script src="models.js"></script><script src="dialogs.js"></script><script src="recovery.js"></script><script src="districts.js"></script><script src="ranges.js"></script><script src="editing.js"></script><script src="missions.js"></script><script src="game.js"></script><script src="residents.js"></script><script src="responders.js"></script><script src="three.min.js"></script><script src="city3d.js"></script><script src="city.js"></script><script src="controls.js"></script><script src="layout.js"></script><script>
+(() => {
+  const filename = '城市建造模拟器.html';
+  const templateFile = document.getElementById('offlineFile');
+  let template;
+  async function loadTemplate() {
+    if (template !== undefined) return template;
+    if (typeof offlineDocumentSource !== 'undefined') {
+      template = offlineDocumentSource;
+    } else if (templateFile) {
+      template = new TextDecoder().decode(Uint8Array.from(atob(templateFile.textContent), char => char.charCodeAt(0)));
+    } else {
+      const response = await fetch('offline.html');
+      if (!response.ok) throw new Error('Offline file unavailable');
+      template = await response.text();
+    }
+    return template;
+  }
+  async function exportCity(button, status) {
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const snapshot = JSON.stringify({
+        id: crypto.randomUUID?.() ?? Date.now().toString(36)+"-"+Math.random().toString(36).slice(2),
+        city: {...currentCity(), initialCity, beforeReset}
+      }).replace(/</g, '\\u003c');
+      let file;
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          file = await window.showSaveFilePicker({
+            startIn: 'desktop',
+            suggestedName: filename,
+            types: [{description: '离线游戏和存档', accept: {'text/html': ['.html']}}]
+          });
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      const base = await loadTemplate();
+      const slot = /id="offlineCitySave">[^<]*</;
+      if (!slot.test(base)) throw new Error('Save slot unavailable');
+      const html = base.replace(slot, () => 'id="offlineCitySave">'+snapshot+'<');
+      const content = new Blob([html], {type: 'text/html;charset=utf-8'});
+      if (file) {
+        const writer = await file.createWritable();
+        await writer.write(content);
+        await writer.close();
+        status.textContent = '离线游戏和当前存档已保存。';
+      } else {
+        const download = document.createElement('a');
+        download.href = URL.createObjectURL(content);
+        download.download = filename;
+        document.body.append(download);
+        download.click();
+        download.remove();
+        const url = download.href;
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        status.textContent = '已发起下载，可将文件移到桌面。';
+      }
+    } catch {
+      status.textContent = '保存失败，请重试。';
+    } finally {
+      button.disabled = false;
+    }
+  }
+  for (const [buttonId, statusId] of [['saveOffline','startSaveStatus'], ['saveOfflineCity','citySaveStatus']]) {
+    const button = document.getElementById(buttonId);
+    const status = document.getElementById(statusId);
+    button.addEventListener('click', () => exportCity(button, status));
+  }
+})();
+</script></html>
 
 
 
